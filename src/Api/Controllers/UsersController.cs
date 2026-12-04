@@ -1,23 +1,26 @@
 using Api.Data;
 using Api.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class UsersController(ApiDbContext context) : ControllerBase
+    [Authorize]
+    public class UsersController(ApiDbContext context) : BaseApiController
     {
+        [AllowAnonymous]
         [HttpGet] //localhost:5001/api/users
         public async Task<ActionResult<IReadOnlyList<User>>> GetUsers()
         {
             var users = await context.Users.AsNoTracking()
-                                             .ToListAsync();
+                                           .ToListAsync();
             return Ok(users);
         }
 
+
+        [Authorize]
         [HttpGet("{id}")] //localhost:5001/api/users/bob-id
         public async Task<ActionResult<User>> GetUsers(string id)
         {

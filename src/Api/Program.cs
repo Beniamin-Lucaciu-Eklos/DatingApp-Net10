@@ -1,5 +1,4 @@
-using Api.Data;
-using Microsoft.EntityFrameworkCore;
+using Api.Extensions;
 
 namespace Api;
 
@@ -11,31 +10,18 @@ public class Program
 
         // Add services to the container.
 
-        builder.Services.AddControllers();
-        // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-        builder.Services.AddOpenApi();
+        builder.Services.AddApplicationServices(builder.Configuration);
 
-        builder.Services.AddDbContext<ApiDbContext>(options =>
-        {
-            options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
-        });
-
-        builder.Services.AddCors(options =>
-        {
-            options.AddPolicy("CorsPolicy", policy =>
-            {
-                policy.AllowAnyHeader()
-                    .AllowAnyMethod()
-                    .WithOrigins("https://localhost:4200",
-                         "http://localhost:4200");
-            });
-        });
+        builder.Services.AddIdentityServices(builder.Configuration);
 
         var app = builder.Build();
 
         app.UseCors("CorsPolicy");
 
         // Configure the HTTP request pipeline.
+
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         app.MapControllers();
 
