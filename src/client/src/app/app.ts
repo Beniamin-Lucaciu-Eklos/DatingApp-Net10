@@ -1,29 +1,29 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { Nav } from './nav/nav';
+import { AccountService } from './_services/account.service';
+import { User } from './_models/user';
+import { Home } from './home/home';
 
-interface User {
-  id: number;
-  displayName: string;
-}
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [Nav, Home],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App implements OnInit {
-  http = inject(HttpClient);
+  accountService = inject(AccountService);
   title = 'Dating App';
-  users = signal<User[]>([]);
 
   ngOnInit(): void {
-    this.http.get<User[]>('https://localhost:5001/api/users').subscribe({
-      next: (response) => {
-        this.users.set(response);
-        console.log(response);
-      },
-      error: (error) => console.log(error)
-    });
+    this.setCurrentUser();
+  }
+
+  setCurrentUser() {
+    const userString = localStorage.getItem('user');
+    if (!userString) return;
+
+    const user: User = JSON.parse(userString);
+    this.accountService.currentUser.set(user);
   }
 }

@@ -1,7 +1,5 @@
-<h1>{{title}}</h1>
+<app-nav></app-nav>
 
-<ul>
-  @for (user of users(); track $index) {
-  <li>{{ user.id }} - {{user.displayName}}</li>
-  }
-</ul>
+<div class="container" style="margin-top: 80px">
+  <app-home></app-home>
+</div>
