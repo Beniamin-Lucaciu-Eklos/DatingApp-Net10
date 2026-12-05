@@ -10,8 +10,8 @@
     <div class="mb-3 form-floating">
         <select class="form-select" name="favoriteUser" id="favoriteUser">
             @for (user of usersFromHomeComponent(); track $index) {
-            <option [value]="user.userName">
-                {{ user.userName }}</option>
+            <option [value]="user.username">
+                {{ user.username }}</option>
             }
         </select>
 

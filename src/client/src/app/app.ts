@@ -3,11 +3,12 @@ import { Nav } from './nav/nav';
 import { AccountService } from './_services/account.service';
 import { User } from './_models/user';
 import { Home } from './home/home';
+import { RouterOutlet } from '@angular/router';
 
 
 @Component({
   selector: 'app-root',
-  imports: [Nav, Home],
+  imports: [Nav, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
