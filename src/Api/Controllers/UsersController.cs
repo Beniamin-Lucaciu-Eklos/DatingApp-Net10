@@ -1,31 +1,29 @@
-using Api.Data;
-using Api.Entities;
-using Microsoft.AspNetCore.Http;
+using Api.Abstractions;
+using Api.Dtos;
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Api.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class UsersController(ApiDbContext context) : ControllerBase
+    [Authorize]
+    public class UsersController(IUserRepository userRepository, IMapper mapper) : BaseApiController
     {
         [HttpGet] //localhost:5001/api/users
-        public async Task<ActionResult<IReadOnlyList<User>>> GetUsers()
+        public async Task<ActionResult<IEnumerable<MemberDto>>> GetUsers()
         {
-            var users = await context.Users.AsNoTracking()
-                                             .ToListAsync();
-            return Ok(users);
+            var members = await userRepository.GetMembersAsync();
+            return Ok(members);
         }
 
-        [HttpGet("{id}")] //localhost:5001/api/users/bob-id
-        public async Task<ActionResult<User>> GetUsers(string id)
+        [HttpGet("{username}")] //localhost:5001/api/users/bob-id
+        public async Task<ActionResult<MemberDto>> GetUsers(string userName)
         {
-            var user = await context.Users.FindAsync(id);
+            var member = await userRepository.GetMemberAsync(userName);
 
-            if (user is null) return NotFound();
+            if (member is null) return NotFound();
 
-            return Ok(user);
+            return member;
         }
     }
 }
