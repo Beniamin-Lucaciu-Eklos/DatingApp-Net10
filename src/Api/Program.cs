@@ -1,4 +1,5 @@
 using Api.Extensions;
+using Api.Middleware;
 
 namespace Api;
 
@@ -15,6 +16,8 @@ public class Program
         builder.Services.AddIdentityServices(builder.Configuration);
 
         var app = builder.Build();
+
+        app.UseMiddleware<ExceptionMiddleware>();
 
         app.UseCors("CorsPolicy");
 
