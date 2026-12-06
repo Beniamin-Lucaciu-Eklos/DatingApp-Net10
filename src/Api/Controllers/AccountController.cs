@@ -18,24 +18,25 @@ namespace Api.Controllers
             var passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
             var passwordSalt = hmac.Key;
 
-            if (await UserExists(registerDto.UserName))
-            {
-                return BadRequest("Username is taken");
-            }
+            /*      if (await UserExists(registerDto.UserName))
+                  {
+                      return BadRequest("Username is taken");
+                  }
 
-            var user = new User
-            {
-                UserName = registerDto.UserName.ToLower(),
-                PasswordHash = passwordHash,
-                PasswordSalt = passwordSalt,
-            };
+                  var user = new User
+                  {
+                      UserName = registerDto.UserName.ToLower(),
+                      PasswordHash = passwordHash,
+                      PasswordSalt = passwordSalt,
+                  };
 
-            context.Users.Add(user);
-            await context.SaveChangesAsync();
+                  context.Users.Add(user);
+                  await context.SaveChangesAsync();
 
-            var token = tokenService.Create(user);
+                  var token = tokenService.Create(user);
 
-            return Ok(new UserDto(user.UserName, token));
+                  return Ok(new UserDto(user.UserName, token));*/
+            throw new NotImplementedException();
         }
 
         [HttpPost("login")] //localhost:5001/api/account/login

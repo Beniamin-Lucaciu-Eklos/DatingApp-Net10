@@ -1,11 +1,13 @@
+using Api.Data;
 using Api.Extensions;
 using Api.Middleware;
+using Microsoft.EntityFrameworkCore;
 
 namespace Api;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +30,19 @@ public class Program
 
         app.MapControllers();
 
+        using var scope = app.Services.CreateScope();
+        var services = scope.ServiceProvider;
+        try
+        {
+            var dbContext = services.GetRequiredService<ApiDbContext>();
+            await dbContext.Database.MigrateAsync();
+            await Seed.SeedUsers(dbContext);
+        }
+        catch (Exception ex)
+        {
+            var logger = services.GetRequiredService<ILogger<Program>>();
+            logger.LogError(ex, "An Error occurred durin migration");
+        }
         app.Run();
     }
 }

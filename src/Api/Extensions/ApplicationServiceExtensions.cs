@@ -1,7 +1,9 @@
 using System;
 using Api.Abstractions;
 using Api.Data;
+using Api.Data.Repositories;
 using Api.Services;
+using Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption.ConfigurationModel;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Extensions;
@@ -38,6 +40,9 @@ public static class ApplicationServiceExtensions
         });
 
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IUserRepository, UserRepository>();
+
+        services.AddAutoMapper(cfg => {}, typeof(ApplicationServiceExtensions).Assembly);
 
         return services;
     }
