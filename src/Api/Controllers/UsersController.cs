@@ -17,7 +17,7 @@ namespace Api.Controllers
         }
 
         [HttpGet("{username}")] //localhost:5001/api/users/bob-id
-        public async Task<ActionResult<MemberDto>> GetUsers(string userName)
+        public async Task<ActionResult<MemberDto>> GetUser(string userName)
         {
             var member = await userRepository.GetMemberAsync(userName);
 

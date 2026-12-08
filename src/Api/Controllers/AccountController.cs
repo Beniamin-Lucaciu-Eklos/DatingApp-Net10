@@ -18,31 +18,37 @@ namespace Api.Controllers
             var passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
             var passwordSalt = hmac.Key;
 
-            /*      if (await UserExists(registerDto.UserName))
-                  {
-                      return BadRequest("Username is taken");
-                  }
+            if (await UserExists(registerDto.UserName))
+            {
+                return BadRequest("Username is taken");
+            }
 
-                  var user = new User
-                  {
-                      UserName = registerDto.UserName.ToLower(),
-                      PasswordHash = passwordHash,
-                      PasswordSalt = passwordSalt,
-                  };
+            var user = new User
+            {
+                UserName = registerDto.UserName.ToLower(),
+                PasswordHash = passwordHash,
+                PasswordSalt = passwordSalt,
+                City = "Oradea",
+                Country = "Romania",
+                KnownAs = "ben",
+                Gender = "male",
+            };
 
-                  context.Users.Add(user);
-                  await context.SaveChangesAsync();
+            context.Users.Add(user);
+            await context.SaveChangesAsync();
 
-                  var token = tokenService.Create(user);
-
-                  return Ok(new UserDto(user.UserName, token));*/
-            throw new NotImplementedException();
+            var token = tokenService.Create(user);
+            return Ok(new UserDto
+            {
+                Username = user.UserName,
+                Token = token
+            });
         }
 
         [HttpPost("login")] //localhost:5001/api/account/login
         public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
         {
-            var user = await context.Users.FirstOrDefaultAsync(x => x.UserName == loginDto.UserName.ToLower());
+            var user = await context.Users.FirstOrDefaultAsync(x => x.UserName.ToLower() == loginDto.UserName.ToLower());
 
             if (user is null)
             {
@@ -62,7 +68,11 @@ namespace Api.Controllers
 
             var token = tokenService.Create(user);
 
-            return Ok(new UserDto(user.UserName, token));
+            return Ok(new UserDto
+            {
+                Username = user.UserName,
+                Token = token
+            });
         }
 
         private async Task<bool> UserExists(string username, CancellationToken cancellationToken = default)

@@ -13,7 +13,7 @@ import { ToastrService } from 'ngx-toastr';
 export class Register {
   private accountService = inject(AccountService);
   private toaster = inject(ToastrService);
-  usersFromHomeComponent = input.required<User[]>();
+  //usersFromHomeComponent = input.required<User[]>();
   cancelRegister = output<boolean>();
 
   model: any = {};

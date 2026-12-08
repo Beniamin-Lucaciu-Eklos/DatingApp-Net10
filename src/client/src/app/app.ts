@@ -2,7 +2,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Nav } from './nav/nav';
 import { AccountService } from './_services/account.service';
 import { User } from './_models/user';
-import { Home } from './home/home';
 import { RouterOutlet } from '@angular/router';
 
 
