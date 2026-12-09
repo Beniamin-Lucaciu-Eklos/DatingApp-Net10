@@ -3,11 +3,12 @@ import { Nav } from './nav/nav';
 import { AccountService } from './_services/account.service';
 import { User } from './_models/user';
 import { RouterOutlet } from '@angular/router';
+import { NgxSpinnerComponent } from 'ngx-spinner';
 
 
 @Component({
   selector: 'app-root',
-  imports: [Nav, RouterOutlet],
+  imports: [Nav, RouterOutlet, NgxSpinnerComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
