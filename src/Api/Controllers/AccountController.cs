@@ -4,35 +4,32 @@ using Api.Abstractions;
 using Api.Data;
 using Api.Dtos;
 using Api.Entities;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Controllers
 {
-    public class AccountController(ApiDbContext context, ITokenService tokenService) : BaseApiController
+    public class AccountController(ApiDbContext context,
+                                   ITokenService tokenService,
+                                   IMapper mapper) : BaseApiController
     {
         [HttpPost("register")] //localhost:5001/api/account/register
         public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
         {
-            using var hmac = new HMACSHA512();
-            var passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
-            var passwordSalt = hmac.Key;
-
             if (await UserExists(registerDto.UserName))
             {
                 return BadRequest("Username is taken");
             }
 
-            var user = new User
-            {
-                UserName = registerDto.UserName.ToLower(),
-                PasswordHash = passwordHash,
-                PasswordSalt = passwordSalt,
-                City = "Oradea",
-                Country = "Romania",
-                KnownAs = "ben",
-                Gender = "male",
-            };
+            using var hmac = new HMACSHA512();
+            var passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
+            var passwordSalt = hmac.Key;
+
+            var user = mapper.Map<User>(registerDto);
+            user.UserName = registerDto.UserName.ToLower();
+            user.PasswordHash = passwordHash;
+            user.PasswordSalt = passwordSalt;
 
             context.Users.Add(user);
             await context.SaveChangesAsync();
@@ -41,7 +38,8 @@ namespace Api.Controllers
             return Ok(new UserDto
             {
                 Username = user.UserName,
-                Token = token
+                KnownAs = user.KnownAs,
+                Token = token,            
             });
         }
 

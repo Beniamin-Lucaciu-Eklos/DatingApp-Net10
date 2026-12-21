@@ -1,0 +1,21 @@
+<div class="mb-3 form-floating">
+    <input [class.is-invalid]="control.touched && control.invalid" [type]="type()" class="form-control"
+        placeholder="{{label()}}" [formControl]="control">
+
+    <label for="password">{{label()}}</label>
+    @if(control.hasError('required')){
+    <div class="invalid-feedback text-start">Please enter {{label()}}</div>
+    }
+
+    @if(control.hasError('minlength')){
+    <div class="invalid-feedback text-start">{{label()}} must be a least 4 charaters</div>
+    }
+
+    @if(control.hasError('maxlength')){
+    <div class="invalid-feedback text-start">{{label()}} must be at most 8 characters</div>
+    }
+
+    @if(control.hasError('isMatching')){
+    <div class="invalid-feedback text-start">{{label()}} doesn't match</div>
+    }
+</div>
